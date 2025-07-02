@@ -1,90 +1,46 @@
-<h1>Hello html</h1>
-
+<!-- <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/contact">Contact</a></li>
+</ul> -->
 <?php
-/**
- * 
- */
-// <h1>Hello php</h1>
+require_once dirname(__DIR__)."/bootstrap/app.php";
 
-echo "<h1>Hello php</h1>";
-print("<h1>Hello print</h1>");
+// $uri = $_SERVER['REQUEST_URI'];
+// function uri() {
+//     return trim($_SERVER['REQUEST_URI'], '/');
+// }
+// $request = $uri;
+// $request = uri();
+// echo $request;
+// $routes = require_once dirname(__DIR__)."/config/routes.php";
 
-$foo = "I'm foo";
-$bar = "I'm bar";
+// if (array_key_exists($request, $routes)) {
+//     require_once dirname(__DIR__, 1) . "/App/Controllers/$routes[$request].php";
+// }else{
+//     require_once dirname(__DIR__, 1) . "/App/Controllers/ErrorController.php";
+// }
 
-$foobar = 'It\'s foobar';
+// function render($view) {
+//     ob_start();
+//     // file_get_contents($filename);
 
-echo $foo;
-
-$a = 2;
-$b = 2;
-
-// echo '$a + $b';
-$c = $a + $b;
-echo $c;
-// echo $a + $b;
-// $s = '<br>$a + $b = ' + "$a + $b";
-echo '<br>$a + $b = ', $c;
-echo '<br>$a + $b = ', "$a + $b";
-
-echo "<br>$a + $b = ", $a + $b;
-
-$value=10;
-echo "<br>";
-echo gettype($value), $value ;
-settype($value, 'double');
-echo "<br>";
-echo gettype($value), $value;
-
-echo "<br>";
-print_r($value);
-var_dump($value);
-
-$arr = [1,2,3,4,5,6];
-var_dump($arr);
-print_r($arr);
-
-const PI = 3.14;
-// PI = 555; error
-echo PI;
-
-define($NAME, "Learn PHP on DiscussDesk");
-echo $NAME;
-echo __DIR__;
-echo __FILE__;
-echo __LINE__;
-
-function my_foo() 
-{
-    return "Hello function";
-}
-
-echo my_foo();
-
-function my_bar($foo) 
-{
-    return "<h1>$foo</h1>";
-}
-
-echo my_bar("Hello FOO");
-
-function add() {
-    static $number = 0;
-    $number++;
-    return $number;
-}
-echo add();
-echo add();
-echo add();
-
-echo dirname(__dir__)."/myinc.php";
-include(dirname(__dir__)."/myinc.php");
-
-// $greet = function($name) {
-//     printf("Hello %s\r\n", $name);
-// };
-$greet('World');
+//     $result = ob_get_clean();
+//     return $result;
+// }
 
 
-// var_export($_SERVER);
-?>
+// switch($request) {
+//     case "":
+//         // Code to be executed if n=label1
+//         // echo "<h1>Home page</h1>";
+//         require_once dirname(__DIR__)."/App/Controllers/HomeController.php";
+//         break;
+//     case "contact":
+//         // Code to be executed if n=label2
+//         // echo "<h1>Contact page</h1>";
+//         require_once dirname(__DIR__)."/App/Controllers/ContactController.php";
+//         break;
+//     default:
+//         // Code to be executed if n is different from all label
+//         echo "<h1>404</h1>";
+//     }
