@@ -2,5 +2,6 @@
 
 return [
     "" => "HomeController",
-    "contact" => "ContactController"
+    "contact" => "ContactController",
+    "about" => "AboutController"
 ];

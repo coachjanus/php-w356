@@ -1,4 +1,19 @@
 <?php
 
-// echo "<h1>Home page</h1>";
-require_once  dirname(__DIR__, 2) . "/views/home.php";
+// $title = "Home page";
+// echo render("index", compact("title"));
+
+class HomeController
+{
+    public $title = "Home page";
+
+    // public function __construct()
+    // {
+    //     echo render("index", ["title"=>$this->title]);
+    // }
+
+    public function index()
+    {
+        echo render("index", ["title"=>$this->title]);
+    }
+}

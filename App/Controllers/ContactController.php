@@ -1,4 +1,20 @@
 <?php
 
-// echo "<h1>Contact page</h1>";
-require_once  dirname(__DIR__, 2) . "/views/contact.php";
+
+// $title = "Welcome to Contact Page!";
+// echo render("contact", compact("title"));
+
+class ContactController
+{
+    public $title = "Contact page";
+
+    public function __construct()
+    {
+        echo render("contact", ["title"=>$this->title]);
+    }
+
+    public function index()
+    {
+       
+    }
+}
