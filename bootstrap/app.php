@@ -1,5 +1,12 @@
 <?php
 
+
+require_once dirname(__DIR__)."/App/Core/DotEnv.php";
+(new DotEnv(dirname(__DIR__) . '/.env'))->load();
+// var_export(getEnvs());
+
+// var_export($_SERVER);
+
 function uri() {
     return trim($_SERVER['REQUEST_URI'], '/');
 }
@@ -23,14 +30,9 @@ function template($view, $context) {
 $routes = require_once dirname(__DIR__, 1)."/config/routes.php";
 
 
-// $request = uri();
+
 $request = trim(uri(), '/');
 
-// if (array_key_exists($request, $routes)) {
-//     require_once dirname(__DIR__, 1) . "/App/Controllers/$routes[$request].php";
-// }else{  
-//     require_once dirname(__DIR__, 1) . "/App/Controllers/ErrorController.php";
-// }
 
 if (array_key_exists($request, $routes)) {
     require_once dirname(__DIR__)."/App/Controllers/$routes[$request].php";
@@ -39,5 +41,4 @@ if (array_key_exists($request, $routes)) {
 } else {
     require_once dirname(__DIR__)."/App/Controllers/ErrorController.php";
     $controller = new ErrorController();$controller->index();
-
 }
