@@ -1,4 +1,5 @@
 <?php
+namespace App\Core;
 
 class DotEnv
 {
@@ -6,7 +7,7 @@ class DotEnv
 
     public function __construct(string $filename) {
         if(!file_exists($filename)) {
-            throw new InvalidArgumentException(sprintf('%s does not exist', $filename));
+            throw new \InvalidArgumentException(sprintf('%s does not exist', $filename));
         }
         $this->filename = $filename;
 

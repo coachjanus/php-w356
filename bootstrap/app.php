@@ -1,11 +1,16 @@
-<?php
+<?php declare(strict_types=1);
+
+require_once 'Autoloader.php';
+
+use App\Core\Http\{Request, Response};
+
+use App\Core\DotEnv;
+
+use App\Core\Kernel;
 
 
-require_once dirname(__DIR__)."/App/Core/DotEnv.php";
 (new DotEnv(dirname(__DIR__) . '/.env'))->load();
-// var_export(getEnvs());
 
-// var_export($_SERVER);
 
 function uri() {
     return trim($_SERVER['REQUEST_URI'], '/');
@@ -27,18 +32,25 @@ function template($view, $context) {
     return ob_get_clean();
 }
 
-$routes = require_once dirname(__DIR__, 1)."/config/routes.php";
+// $routes = require_once dirname(__DIR__, 1)."/config/routes.php";
 
 
 
-$request = trim(uri(), '/');
+// // $request = trim(uri(), '/');
+
+// $request = new Request();
+// $req = $request->uri();
+// if (array_key_exists($req, $routes)) {
+//     require_once dirname(__DIR__)."/App/Controllers/$routes[$req].php";
+//     $controller = new $routes[$req]();
+//     $controller->index();
+// } else {
+//     require_once dirname(__DIR__)."/App/Controllers/ErrorController.php";
+//     $controller = new ErrorController();$controller->index();
+// }
 
 
-if (array_key_exists($request, $routes)) {
-    require_once dirname(__DIR__)."/App/Controllers/$routes[$request].php";
-    $controller = new $routes[$request]();
-    $controller->index();
-} else {
-    require_once dirname(__DIR__)."/App/Controllers/ErrorController.php";
-    $controller = new ErrorController();$controller->index();
-}
+$kernel = new Kernel(enviroment: getenv(name: 'APP_ENV'));
+
+$request = new Request();
+$response = $kernel->handler($request);

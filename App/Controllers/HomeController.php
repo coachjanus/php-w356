@@ -1,8 +1,5 @@
 <?php
 
-// $title = "Home page";
-// echo render("index", compact("title"));
-
 class HomeController
 {
     public $title = "Home page";

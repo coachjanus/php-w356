@@ -1,17 +1,36 @@
 <?php
+namespace Core\Database;
+
+use PDO;
+// use PDOException;
+use Core\Kernel;
 
 class Connection
 {
-    public static function make($config): PDO {
-        try {
-            return new PDO(
-            $config['connection'].';dbname='.$config['name'],
-            $config['username'],
-            $config['password'],
-            $config['options']
-            );
-        } catch (PDOException $e) {
-            die($e->getMessage());
+    protected static $instance;
+    protected static $config = [];
+
+    public static function connect() 
+    {
+        self::$config = require_once dirname(path: __DIR__, levels:2).'/config/db.php';
+        // ROOT.'/config/db.php';
+
+        if(!self::$instance) {
+            $dsn = self::makeDsn(self::$config['db']);
+            self::$instance = new PDO($dsn, self::$config['user'], self::$config['password'], self::$config['options']);
         }
+        return self::$instance;
+
     }
+
+    private static function makeDsn($config)
+    {
+        $dsn = $config['driver'].':';
+        unset($config['driver']) ;
+        foreach($config as $key => $value) {
+            $dsn .= $key.'='.$value.';';
+        }
+        return substr($dsn, 0, -1);
+    }
+
 }
