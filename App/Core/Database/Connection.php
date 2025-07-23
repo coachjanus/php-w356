@@ -1,9 +1,8 @@
 <?php
-namespace Core\Database;
+namespace App\Core\Database;
 
 use PDO;
-// use PDOException;
-use Core\Kernel;
+
 
 class Connection
 {
@@ -12,8 +11,7 @@ class Connection
 
     public static function connect() 
     {
-        self::$config = require_once dirname(path: __DIR__, levels:2).'/config/db.php';
-        // ROOT.'/config/db.php';
+        self::$config = require_once dirname(path: __DIR__, levels:3).'/config/db.php';
 
         if(!self::$instance) {
             $dsn = self::makeDsn(self::$config['db']);

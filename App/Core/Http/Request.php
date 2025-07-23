@@ -50,9 +50,9 @@ final class Request
      *
      * @return mixed|null
      */
-    public function get(string $key, string $default = null): mixed
+    public function get(string $key ): mixed
     {
-        return $this->data[$key] ?? $default;
+        return $this->data[$key] ?? null;
     }
 
     public function __get($name)
