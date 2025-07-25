@@ -9,7 +9,9 @@ class BaseController
 {
     private View $view;
     protected string $layout;
-    // protected string $config;
+
+    private Response $response;
+
     public function __construct() 
     {
         $templates = Kernel::projectDir()."/views";
@@ -25,4 +27,11 @@ class BaseController
     {
         return $this->view;
     }
+
+    protected function render($path, $context)
+    {
+        $content = $this->view->render($path, $context);
+        return $content;
+    }
+    
 }

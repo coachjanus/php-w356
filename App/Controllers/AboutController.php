@@ -1,20 +1,21 @@
 <?php
 
-
-// $title = "Welcome to About Page!";
-// echo render("about", compact("title"));
-
-class AboutController
+namespace App\Controllers;
+use App\Core\Http\{Response, BaseController};
+class AboutController extends BaseController
 {
-    public $title = "Welcome to About Page!";
+    protected $response;
+    protected string $layout = "app";
 
-    public function __construct()
-    {
-        echo render("about", ["title"=>$this->title]);
-    }
 
-    private function index()
+    public function index()
     {
+        $title = "Welcome to About Page!";
+
+        $content = $this->view()->render('about/index', compact("title"));
+
+        $this->response = new Response($content);
+        $this->response->send();
        
     }
 }

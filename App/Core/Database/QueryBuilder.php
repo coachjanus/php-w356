@@ -9,8 +9,8 @@ abstract class QueryBuilder
 {
     protected $pdo;
     protected $tableName;
-
-    protected $columns = [];
+    protected $fields = [];
+    protected $select;
     protected $where;
     protected $join;
     protected $orderBy;
@@ -28,7 +28,6 @@ abstract class QueryBuilder
     {
         $this->pdo = Connection::connect();
         $this->tableName = $this->tableName ?? strtolower((new \ReflectionClass($this))->getShortName()).'s';
-        // echo $this->tableName;
     }
 
     public function where($where)
@@ -42,12 +41,62 @@ abstract class QueryBuilder
         $this->join = $join;
         return $this;
     }
-    public function columns($columns=[])
+
+    public function select($fields = [])
     {
-        $this->columns = $columns;
+        $this->fields = $fields;
         return $this;
     }
 
+    public function query()
+    {
+        $query = "SELECT ";
+        if(count($this->fields)>0) {
+            $query .= implode(", ", $this->fields);
+        } else {
+            $query .= "*";
+        }
+
+        $query .= " FROM ";
+        $query .= $this->tableName;
+
+        if (!empty($this->join)) {
+            foreach ($this->join as $k => $v) {
+                $query .= " INNER JOIN ".$k;
+                $query .= " ON ".$k;
+                $query .= ".id=".$this->tableName;
+                $query .= ".".$v;
+            }    
+        }
+
+        if (!empty($this->where)) {
+            $query .= " WHERE ";
+            $query .= $this->where;
+        }
+        return $query;    
+    }
+
+    public function all() 
+    {
+        $statement = $this->pdo->prepare($this->query());
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_CLASS);
+    }
+
+
+    /**
+     * Adding set of conditions as a string.
+     *
+     * @param array $conditions
+     *
+     * @return $this
+     */
+    // public function where($conditions)
+    // {
+    //     $this->where = ' where '.implode(', ', $conditions);
+
+    //     return $this;
+    // }
 
     /**
      * Adding order query string.
@@ -102,41 +151,6 @@ abstract class QueryBuilder
         return $statement->fetch(PDO::FETCH_OBJ);
     }
 
-    public function query()
-    {
-        $query = "SELECT ";
-        if(count($this->columns)>0) {
-            $query .= implode(", ", $this->columns);
-        } else {
-            $query .= "*";
-        }
-
-        $query .= " FROM ";
-        $query .= $this->tableName;
-
-        if (!empty($this->join)) {
-            foreach ($this->join as $k => $v) {
-                $query .= " INNER JOIN ".$k;
-                $query .= " ON ".$k;
-                $query .= ".id=".$this->tableName;
-                $query .= ".".$v;
-            }    
-        }
-
-        if (!empty($this->where)) {
-            $query .= " WHERE ";
-            $query .= $this->where;
-        }
-        return $query;    
-    }
-
-
-    public function getAll() 
-    {
-        $statement = $this->pdo->prepare($this->query());
-        $statement->execute();
-        return $statement->fetchAll();
-    }
 
     public function findBy($condition)
     {
@@ -146,23 +160,6 @@ abstract class QueryBuilder
         $statement = $this->pdo->prepare($sql);
         $statement->execute();
         return $statement->fetch();
-    }
-
-
-    /**
-     * Select all records from a database table.
-     *
-     * @param array $columns
-     *
-     * @return array
-     */
-    public function select($columns = [])
-    {
-        $fields = $columns ? implode(', ', $columns) : '*';
-        $sql = $this->attachClauses("select $fields from {$this->tableName}");
-        $statement = $this->executeStatement($sql);
-
-        return $statement->fetchAll(PDO::FETCH_CLASS);
     }
 
 
@@ -192,15 +189,18 @@ abstract class QueryBuilder
      */
     public function insert($parameters)
     {
+
         $sql = sprintf(
-            'insert into %s (%s) values (%s)',
+            "INSERT INTO %s (%s) VALUES (%s)",
             $this->tableName,
             implode(', ', array_keys($parameters)),
             ':'.implode(', :', array_keys($parameters))
         );
 
         try {
-            return $this->executeStatement($sql, $parameters);
+            $stmt = $this->pdo->prepare($sql);
+            // var_export($stmt);
+            return $stmt->execute($parameters);
         } catch (\Exception $exception) {
             die($exception->getMessage());
         }
@@ -224,6 +224,7 @@ abstract class QueryBuilder
         $sql = 
         sprintf("UPDATE %s set %s WHERE id = %s", $this->tableName, implode(', ', $values), $id);
 
+       
         $statement = $this->pdo->prepare($sql);
         return $statement->execute();
     }
@@ -238,7 +239,8 @@ abstract class QueryBuilder
         $sql = sprintf("DELETE FROM %s WHERE id = %s", $this->tableName, $id);
 
         try {
-            return $this->executeStatement($sql);
+            $stmt = $this->pdo->prepare($sql);
+            return $stmt->execute();
         } catch (\Exception $exception) {
             die($exception->getMessage());
         }

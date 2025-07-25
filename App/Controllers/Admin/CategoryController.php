@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Controllers\Admin;
+namespace App\Controllers\Admin;
  
-use Core\Http\{Request, BaseController};
-use Models\{Category, Section};
-use Core\Traits\{Upload};
+use App\Core\Http\{Request, BaseController, Response};
+use App\Models\{Category, Section};
+use App\Core\Traits\{Upload};
 
 class CategoryController extends BaseController
 {
@@ -13,6 +13,7 @@ class CategoryController extends BaseController
 
    protected string $layout = "admin";
    protected $model;
+   private Response $response;
 
     public function __construct(private Request $request)
     {
@@ -23,16 +24,24 @@ class CategoryController extends BaseController
 
     public function index()
     {
-        $categories = $this->model->selectAll();
+        $categories = $this->model->select()->all();
         $title = "All categories";
-        return $this->view()->render(view: 'admin/categories/index', context: compact('title',  'categories'));
+        
+        $content = $this->view()->render(view: 'admin/categories/index', context: compact('title',  'categories'));
+
+        $this->response = new Response($content);
+        $this->response->send();
     }
     
     public function create()
     {
-        $sections = (new Section())->selectAll();
+        $sections = (new Section())->select()->all();
         $title = "New category";
-        return $this->view()->render(view: 'admin/categories/create', context: compact( 'title', 'sections'));
+        
+        $content = $this->view()->render(view: 'admin/categories/create', context: compact( 'title', 'sections'));
+
+        $this->response = new Response($content);
+        $this->response->send();
     }
 
     public function store()
@@ -63,7 +72,11 @@ class CategoryController extends BaseController
         $title = "Edit category";
         $sections = (new Section())->selectAll();
         $category = $this->model->get($id);
-        return $this->view()->render(view: 'admin/categories/edit', context: compact( 'title', 'category', 'sections'));
+
+        $content = $this->view()->render(view: 'admin/categories/edit', context: compact( 'title', 'category', 'sections'));
+
+        $this->response = new Response($content);
+        $this->response->send();
 
     }
 

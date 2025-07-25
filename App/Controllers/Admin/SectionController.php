@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Controllers\Admin;
+namespace App\Controllers\Admin;
  
-use Core\Http\{Request, BaseController};
-use Models\Section;
+use App\Core\Http\{Request, BaseController, Response};
+use App\Models\Section;
 
 class SectionController extends BaseController
 {
-   
     protected string $layout = "admin";
     protected $model;
+    private Response $response;
 
     public function __construct(private Request $request)
     {
@@ -23,15 +23,14 @@ class SectionController extends BaseController
     {
         $sections = $this->model->selectAll();
         $title = "All sections";
-        return $this->view()->render(view: 'admin/sections/index', context: compact('title',  'sections'));
+
+        $this->render('admin/sections/index', context: compact('title',  'sections'));
     }
     
     public function create()
     {
         $title = "New section";
-        return $this->view()->render(view: 'admin/sections/create', context: compact(var_name: 'title'));
-
-        // return $this->render('admin/sections/create');
+        $this->render('admin/sections/create', context: compact(var_name: 'title'));
     }
 
     public function store()

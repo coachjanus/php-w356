@@ -2,7 +2,8 @@
 namespace App\Core\Database;
 
 use PDO;
-
+// use PDOException;
+use App\Core\Kernel;
 
 class Connection
 {
@@ -11,7 +12,8 @@ class Connection
 
     public static function connect() 
     {
-        self::$config = require_once dirname(path: __DIR__, levels:3).'/config/db.php';
+        self::$config = require_once Kernel::projectDir().'/config/db.php';
+        // ROOT.'/config/db.php';
 
         if(!self::$instance) {
             $dsn = self::makeDsn(self::$config['db']);

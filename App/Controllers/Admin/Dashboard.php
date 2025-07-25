@@ -2,19 +2,22 @@
 
 namespace App\Controllers\Admin;
 
-use App\Core\Http\BaseController;
-use App\Core\Http\Response;
+use App\Core\Http\{Response, BaseController};
+
 
 class Dashboard extends BaseController
 {
     protected string $layout = "admin";
-
+    protected $response;
     public function index()
     {
         $title = "Admin panel";
-    
-        $content = new Response($this->view()->render(view: 'admin/index', context: compact(var_name: 'title')));
-        return $content;
         
+
+        $content = $this->view()->render('admin/index', compact("title"));
+
+        $this->response = new Response($content);
+        $this->response->send();
+    
     } 
 }

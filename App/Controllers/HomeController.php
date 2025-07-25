@@ -1,16 +1,31 @@
 <?php
+declare(strict_types=1);
 
-class HomeController
+namespace App\Controllers;
+
+use App\Core\Http\{Response, BaseController};
+// use App\Core\Renderer\View;
+
+class HomeController extends BaseController
 {
-    public $title = "Home page";
-
-    // public function __construct()
-    // {
-    //     echo render("index", ["title"=>$this->title]);
-    // }
+    protected $response;
+    protected string $layout = "app";
+    
+    // private View $view;
+    public function __construct()
+    {
+        // $templates = dirname(__DIR__, 2)."/views";
+        // $this->view = new View(path: $templates, layout: $this->layout);
+        parent::__construct();
+    }
 
     public function index()
     {
-        echo render("index", ["title"=>$this->title]);
+        $title = "Welcome to Home Page!";
+        
+        $content = $this->view()->render('home/index', compact("title"));
+
+        $this->response = new Response($content);
+        $this->response->send();
     }
 }

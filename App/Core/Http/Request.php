@@ -1,24 +1,16 @@
 <?php
-// app/Core/Http/Request.php
-declare(strict_types=1);
 
 namespace App\Core\Http;
 
-final class Request
+class Request
 {
-    /**
-     * The request data.
-     *
-     * @var array
-     */
+
     protected array $data;
 
-    /**
-     * Request constructor.
-     */
     public function __construct()
     {
         // $this->data = $_REQUEST;
+        
         $this->data = $this->prepare($_REQUEST, $_FILES);
 
     }
@@ -41,47 +33,28 @@ final class Request
         return trim(htmlspecialchars($data, ENT_QUOTES));
     }
 
-
-    /**
-     * Get parameter from the global request array.
-     *
-     * @param string      $key
-     * @param string|null $default
-     *
-     * @return mixed|null
-     */
-    public function get(string $key ): mixed
+    public function get(string $key): mixed
     {
         return $this->data[$key] ?? null;
     }
 
-    public function __get($name)
-    {
-        if(isset($this->data[$name])) {
-            return $this->data[$name];
-        }
-    }
-
-    /**
-     * Fetch the request URI.
-     *
-     * @return string
-     */
     public static function uri(): string
     {
         return trim(
             string: parse_url(url: $_SERVER['REQUEST_URI'], component: PHP_URL_PATH), characters: '/'
         );
     }
-
-    /**
-     * Fetch the request method.
-     *
-     * @return string
-     */
+    
     public static function method(): string
     {
         return $_SERVER['REQUEST_METHOD'];
     }
-    
+
+    public static function redirect($location)
+    {
+        header('Location: http://'.$_SERVER['HTTP_HOST'].$location);
+        exit();
+    }
+ 
+
 }

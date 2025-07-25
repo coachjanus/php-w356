@@ -1,47 +1,42 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Core;
 
-use App\Core\Http\{Request, Response};
-use App\Core\Routes\Router;
-// use Core\Session;
+use App\Core\Router\Router;
+use App\Core\Http\Request;
 
-final class Kernel
+class Kernel
 {
-    public function __construct(private string $enviroment)
+    private Request $request;
+    public function __construct(private string $environment)
     {
-        $this->enviroment = $enviroment;
+        $this->environment = $environment;
         \error_reporting(error_level: 0);
-        if($enviroment === 'dev') {
+        if ($environment === 'dev') {
             \error_reporting(error_level: E_ALL);
-            \ini_set(option: 'display_errors',value: '1');
+            \ini_set(option: 'display_errors', value: '1');
         }
         $this->boot();
-
+        $this->request = new Request();
     }
+
     private function boot(): void
     {
-        date_default_timezone_set(timezoneId: getenv(name: 'APP_TIMEZONE') ?? 'UTC');
-        // Session::instance();
+        date_default_timezone_set(timezoneId: getenv(name: 'APP_TIMEZONE') ?: 'UTC');
     }
 
-    public function handler(Request $request)
+    public function run()
     {
-        
-        $router = new Router($request);
-        require_once dirname(path: __DIR__, levels: 2)."/config/routes.php";
-       
-        $content = $router->route(uri: $request->uri(), method: $request->method());
-
-        // $response = new Response(body: $content);
-        // if ($response instanceof Response)
-        // return $response;
-        // return $content;
+        $router = new Router($this->request);
+        require_once dirname(__DIR__, 2)."/config/routes.php";
+        $router->resolve();
     }
 
     public static function projectDir(): string
     {
-        return dirname(path: __DIR__, levels:2);
+        return dirname(__DIR__, 2);
     }
+
 }

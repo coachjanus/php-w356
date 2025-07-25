@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Controllers\Admin;
+namespace App\Controllers\Admin;
  
-use Core\Http\{Request, BaseController};
-use Models\Badge;
+use App\Core\Http\{Request, BaseController};
+use App\Models\Badge;
 
 
 class BadgeController extends BaseController

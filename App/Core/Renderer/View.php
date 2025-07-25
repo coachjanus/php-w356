@@ -15,7 +15,6 @@ final class View
     public function __construct(private string $path, protected string $layout, private array $parameters = [])
     {
         $this->path = rtrim(string: $path, characters: '/').'/';
-        
         $this->layout =  $layout;
         $this->parameters = $parameters;
     }
@@ -28,26 +27,20 @@ final class View
      */
     public function render(string $view, array $context = []): string
     {
-        
-        ob_start(null, 2048);
+        ob_start();
         
         $layoutInstance = Layout::getInstance(path: $this->path, layout: $this->layout);
         
-        // $content = $this->load(view: $view, context: $context);
-        $vf = $this->path.$view.".php";
-        $content = $this->load($vf, context: $context);
+        $content = $this->load(view: $view, context: $context);
         
         return str_replace(search: "{{ content }}", replace: $content, subject: ob_get_clean());
     }
 
     private function load(string $view, array $context) : string
     {
-        // var_export($this->path.$view.".php"); 
-        $of = $view;
-        $file = file($of);
-        // if (!file_exists(filename: $file = $this->path.$view.".php")) {
-        //     throw new \Exception(message: sprintf(format: 'The file %s could not be found.', values: $file));
-        // }
+        if (!file_exists(filename: $file = $this->path.$view.".php")) {
+            throw new \Exception(message: sprintf(format: 'The file %s could not be found.', values: $file));
+        }
 
         ob_start();
         extract(array: $context);

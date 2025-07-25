@@ -26,7 +26,7 @@ class Response
     private array $headers;
     private string $version = '1.0';
 
-    public function __construct(string $content = '', int $status = 200, array $headers = [])
+    public function __construct($content, int $status = 200, array $headers = [])
     {
         $this->content = $content;
         $this->status = $status;
