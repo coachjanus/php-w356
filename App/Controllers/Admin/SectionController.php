@@ -21,22 +21,31 @@ class SectionController extends BaseController
 
     public function index()
     {
-        $sections = $this->model->selectAll();
+        $sections = $this->model->select()->all();
         $title = "All sections";
 
-        $this->render('admin/sections/index', context: compact('title',  'sections'));
+        $content = $this->view()->render('admin/sections/index', compact("title",'sections'));
+        $this->response = new Response($content);
+        $this->response->send();
     }
     
     public function create()
     {
         $title = "New section";
-        $this->render('admin/sections/create', context: compact(var_name: 'title'));
+        
+
+        $content = $this->view()->render('admin/sections/create', compact("title"));
+        $this->response = new Response($content);
+        $this->response->send();
     }
 
     public function store()
     {
         $this->model->insert(['name' => $this->request->get('name')]);
-        return $this->redirect('/admin/sections');
+
+        // return $this->redirect('/admin/sections');
+        return Request::redirect('/admin/sections');
+
     }
 
     public function show($params)

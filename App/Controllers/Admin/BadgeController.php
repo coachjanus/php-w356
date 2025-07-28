@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Admin;
  
-use App\Core\Http\{Request, BaseController};
+use App\Core\Http\{Request, BaseController, Response};
 use App\Models\Badge;
 
 
@@ -11,6 +11,7 @@ class BadgeController extends BaseController
 {
     protected string $layout = "admin";
     protected $model;
+    private Response $response;
 
     public function __construct(private Request $request)
     {
@@ -22,20 +23,26 @@ class BadgeController extends BaseController
     public function index()
     {
         $title = "All badges";
-        $badges = $this->model->selectAll();
-        return $this->view()->render(view: 'admin/badges/index', context: compact('title',  'badges'));
+        $badges = $this->model->select()->all();
+
+        $content = $this->view()->render('admin/badges/index', compact("title",'badges'));
+        $this->response = new Response($content);
+        $this->response->send();
     }
     
     public function create()
     {
         $title = "New badge";
-        return $this->view()->render(view: 'admin/badges/create', context: compact(var_name: 'title'));
+        $content = $this->view()->render(view: 'admin/badges/create', context: compact(var_name: 'title'));
+        $this->response = new Response($content);
+        $this->response->send();
     }
 
     public function store()
     {
         $this->model->insert(['title' => $this->request->get('title')]);
-        $this->redirect('/admin/badges');   
+
+        return Request::redirect('/admin/badges');  
     }
 
     public function show($params)
@@ -53,29 +60,29 @@ class BadgeController extends BaseController
        
     }
 
-    public function update1($params)
-    {
-        extract($params);
-        $this->brand->id = $id;
-        $this->brand->name = $this->request->name;
-        $this->brand->description = $this->request->description;
-        $this->brand->save();  
-    }
+    // public function update1($params)
+    // {
+    //     extract($params);
+    //     $this->brand->id = $id;
+    //     $this->brand->name = $this->request->name;
+    //     $this->brand->description = $this->request->description;
+    //     $this->brand->save();  
+    // }
 
     public function update()
     {
         
-        $this->brand->id = $this->request->id;
-        $this->brand->name = $this->request->name;
-        $this->brand->description = $this->request->description;
-        $this->brand->save();  
+        // $this->brand->id = $this->request->id;
+        // $this->brand->name = $this->request->name;
+        // $this->brand->description = $this->request->description;
+        // $this->brand->save();  
     }
 
 
     public function destroy($params)
     {
-        extract($params);
-        $this->brand->delete($id);
+        // extract($params);
+        // $this->brand->delete($id);
     }
 
 }

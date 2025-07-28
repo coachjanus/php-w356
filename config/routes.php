@@ -2,10 +2,10 @@
 
 use App\Controllers\{HomeController, AboutController, ContactController};
 
-use App\Controllers\Admin\{BrandController, CategoryController, SectionController, Dashboard};
+use App\Controllers\Admin\{BrandController, BadgeController, CategoryController, SectionController, Dashboard};
 
 use App\Controllers\Api\ApiController;
-// use Controllers\Admin\Dashboard;
+
 
 // Define routes
 $router->get('', [HomeController::class, 'index']);
@@ -24,7 +24,10 @@ $router->post('admin/brands/update', [BrandController::class, 'update']);
 
 $router->post('admin/brands/destroy/{id}', [BrandController::class, 'destroy']);
 
-
+// BadgeController
+$router->get('admin/badges', [BadgeController::class, 'index']);
+$router->get('admin/badges/create', [BadgeController::class, 'create']);
+$router->post('admin/badges/store', [BadgeController::class, 'store']);
 
 $router->get('admin/categories', [CategoryController::class, 'index']);
 $router->get('admin/categories/create', [CategoryController::class, 'create']);
@@ -35,6 +38,7 @@ $router->post('admin/categories/destroy/{id}', [CategoryController::class, 'dest
 
 
 $router->get('admin/sections', [SectionController::class, 'index']);
-
+$router->get('admin/sections/create', [SectionController::class, 'create']);
+$router->post('admin/sections/store', [SectionController::class, 'store']);
 
 $router->get('api/products', [ApiController::class, 'getProducts']);

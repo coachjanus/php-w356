@@ -2,7 +2,7 @@
 <form method="POST" action="/admin/badges/store">
 <div class="mb-3">
   <label for="title" class="form-label">Badge title</label>
-  <input type="text"  name="title" class="form-control" id="title" placeholder="title">
+  <input type="text"  name="title" class="form-control" id="title" placeholder="Enter title here">
 </div>
 
 <div class="mb-3">

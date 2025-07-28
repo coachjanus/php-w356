@@ -1,20 +1,22 @@
 <?php
 
+namespace App\Controllers;
+use App\Core\Http\{Response, BaseController};
 
-// $title = "Welcome to Contact Page!";
-// echo render("contact", compact("title"));
 
-class ContactController
+class ContactController extends BaseController
 {
-    public $title = "Contact page";
-
-    public function __construct()
-    {
-        echo render("contact", ["title"=>$this->title]);
-    }
+    protected $response;
+    protected string $layout = "app";
 
     public function index()
     {
+        $title = "Welcome to Contact page!";
+
+        $content = $this->view()->render('contact/index', compact("title"));
+
+        $this->response = new Response($content);
+        $this->response->send();
        
     }
 }

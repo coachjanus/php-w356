@@ -1,6 +1,6 @@
 <h1><?=$title?></h1>
 
-<form method="POST" action="store">
+<form method="POST" action="/admin/brands/store">
     <div class="mb-3">
         <label for="name" class="form-label">Brand name</label>
         <input type="text"  name="name" class="form-control" id="name" placeholder="Brand name">

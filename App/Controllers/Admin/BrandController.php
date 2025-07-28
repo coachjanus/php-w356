@@ -83,7 +83,7 @@ class BrandController extends BaseController
     {
         extract($params);
         $title = "Edit brand";
-        $brand = $this->model->get($id);
+        $brand = $this->model->get(id: $id);
         $content = $this->view()->render(view: 'admin/brands/edit', context: compact( 'title', 'brand'));
         $this->response = new Response($content);
         $this->response->send();

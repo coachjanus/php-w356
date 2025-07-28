@@ -6,7 +6,6 @@ use App\Core\Http\{Request, BaseController};
 use App\Models\{Product, Brand, Badge, Category};
 use App\Core\Traits\{Upload};
 
-
 class ProductController extends BaseController
 {
     use Upload;
@@ -73,15 +72,32 @@ class ProductController extends BaseController
 
     public function update()
     {
-        $this->product->id = $this->request->id;
-        $this->product->name = $this->request->name;
-        $this->product->category_id = $this->request->category_id;
-
-        if($this->product->save()) {
-            $this->redirect('/admin/products');
+    
+        if (!$this->request->get('cover')) {
+            $cover = $this->request->get('_cover');
         } else {
-            $this->redirect('/errors');
+
+            $cover = $this->request->get('cover');
+
+            $cover = $this->upload($cover, "storage/products");
+
+            $segment = explode("/", $this->request->get('_cover'));
+
+            $filename = array_pop($segment);
+            
+            $path = $_SERVER['DOCUMENT_ROOT'] . DIRECTORY_SEPARATOR."storage/products/".$filename;
+            unlink($path);
+
         }
+
+         $this->model->update([
+            'id' => $this->request->get('id'),
+            'name' => $this->request->get('name'), 
+            'category_id' => $this->request->get('category_id'), 
+            'cover' => $cover
+        ]);
+
+        $this->redirect('/admin/products');
 
     }
     public function show()
@@ -91,13 +107,9 @@ class ProductController extends BaseController
     public function destroy($params)
     {
         extract($params);
-        if($_POST) {
-            if ($this->product->delete($this->request->id)) {
-                $this->redirect('/admin/products');
-            } else {
-                $this->redirect('/errors');
-            }
-        }
+        $this->model->delete($id);
+        
+        $this->redirect('/admin/products');
 
     }
 }

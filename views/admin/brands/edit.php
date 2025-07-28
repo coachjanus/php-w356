@@ -1,7 +1,7 @@
 <h1><?=$title?></h1>
 
 <form method="POST" action="/admin/brands/update">
-<input type="hidden" name="id" class="form-control"value="<?=$brand->id?>">
+<input type="hidden" name="id" class="form-control" value="<?=$brand->id?>">
     <div class="mb-3">
         <label for="name" class="form-label">Brand name</label>
         <input type="text"  name="name" class="form-control" id="name" value="<?=$brand->name?>">

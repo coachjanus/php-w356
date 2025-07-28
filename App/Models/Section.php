@@ -1,13 +1,11 @@
 <?php
 
-namespace Models;
+namespace App\Models;
 
-use Core\Database\QueryBuilder;
+use App\Core\Database\QueryBuilder;
 
 class Section extends QueryBuilder
 {
     protected $tableName = "sections";
     
-    // public $id;
-    // public $name;
 }

@@ -32,7 +32,7 @@ class CategoryController extends BaseController
         $this->response = new Response($content);
         $this->response->send();
     }
-    
+    // 
     public function create()
     {
         $sections = (new Section())->select()->all();
