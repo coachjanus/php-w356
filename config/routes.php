@@ -2,7 +2,7 @@
 
 use App\Controllers\{HomeController, AboutController, ContactController};
 
-use App\Controllers\Admin\{BrandController, BadgeController, CategoryController, SectionController, Dashboard};
+use App\Controllers\Admin\{BrandController, BadgeController, CategoryController, SectionController, Dashboard, ProductController};
 
 use App\Controllers\Api\ApiController;
 
@@ -36,6 +36,14 @@ $router->get('admin/categories/edit/{id}', [CategoryController::class, 'edit']);
 $router->post('admin/categories/update', [CategoryController::class, 'update']);
 $router->post('admin/categories/destroy/{id}', [CategoryController::class, 'destroy']);
 
+// ProductController
+$router->get('admin/products', [ProductController::class, 'index']);
+$router->get('admin/products/create', [ProductController::class, 'create']);
+$router->post('admin/products/store', [ProductController::class, 'store']);
+
+$router->get('admin/products/edit/{id}', [ProductController::class, 'edit']);
+$router->post('admin/products/update', [ProductController::class, 'update']);
+$router->post('admin/products/destroy/{id}', [ProductController::class, 'destroy']);
 
 $router->get('admin/sections', [SectionController::class, 'index']);
 $router->get('admin/sections/create', [SectionController::class, 'create']);

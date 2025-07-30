@@ -11,7 +11,7 @@ class Request
     {
         // $this->data = $_REQUEST;
         
-        $this->data = $this->prepare($_REQUEST, $_FILES);
+        $this->data = $this->prepare($_REQUEST, files: $_FILES);
 
     }
 

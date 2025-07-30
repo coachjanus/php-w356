@@ -1,7 +1,7 @@
 <?php
 namespace App\Controllers\Admin;
 
-use App\Core\Http\{Request, BaseController};
+use App\Core\Http\{Request, BaseController, Response};
 
 use App\Models\{Product, Brand, Badge, Category};
 use App\Core\Traits\{Upload};
@@ -12,6 +12,7 @@ class ProductController extends BaseController
 
     protected string $layout = "admin";
     protected $model;
+    private Response $response;
 
     public function __construct(private Request $request)
     {
@@ -22,19 +23,31 @@ class ProductController extends BaseController
 
     public function index()
     {
-        $products = $this->model->selectAll();
+
         $title = "All products";
-        return $this->view()->render(view: 'admin/products/index', context: compact('title',  'products'));
+
+        $products = $this->model->select(['id', 'name', 'price', 'status'])->all();
+        var_export($products);
+
+        $content = $this->view()->render(view: 'admin/products/index', context: compact('title',  'products'));
+
+        $this->response = new Response($content);
+        $this->response->send();
+        
     }
 
     public function create()
     {
         $title = "New product";
-        $categories = (new Category())->selectAll();
-        
+        $categories = (new Category())->selectAll();    
         $badges = (new Badge())->selectAll();
         $brands = (new Brand())->selectAll();
-        return $this->view()->render(view: 'admin/products/create', context: compact( 'title', 'categories', 'badges', 'brands'));
+        
+
+        $content = $this->view()->render(view: 'admin/products/create', context: compact('title','categories', 'badges', 'brands'));
+
+        $this->response = new Response($content);
+        $this->response->send();
 
     }
     public function store()
@@ -54,7 +67,8 @@ class ProductController extends BaseController
             'status' => $status,
             'image' => $cover 
         ]);
-        $this->redirect('/admin/products');
+        return Request::redirect('/admin/products');
+
     }
 
     public function edit($params)
