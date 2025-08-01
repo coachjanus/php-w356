@@ -1,11 +1,13 @@
 <?php
 
-use App\Controllers\{HomeController, AboutController, ContactController};
+use App\Controllers\{HomeController, AboutController, ContactController, ProfileController};
 
-use App\Controllers\Admin\{BrandController, BadgeController, CategoryController, SectionController, Dashboard, ProductController};
+use App\Controllers\Admin\{BrandController, BadgeController, CategoryController, SectionController, Dashboard, ProductController, RoleController};
 
-use App\Controllers\Api\ApiController;
 
+use App\Controllers\RegisterController;
+use App\Controllers\LoginController;
+use App\Models\Role;
 
 // Define routes
 $router->get('', [HomeController::class, 'index']);
@@ -49,4 +51,18 @@ $router->get('admin/sections', [SectionController::class, 'index']);
 $router->get('admin/sections/create', [SectionController::class, 'create']);
 $router->post('admin/sections/store', [SectionController::class, 'store']);
 
-$router->get('api/products', [ApiController::class, 'getProducts']);
+$router->get('admin/roles', [RoleController::class, 'index']);
+$router->get('admin/roles/create', [RoleController::class, 'create']);
+$router->post('admin/roles/store', [RoleController::class, 'store']);
+
+
+// $router->get('api/products', [ApiController::class, 'getProducts']);
+
+$router->get('auth/register', [RegisterController::class, 'index']);
+$router->post('auth/signup', [RegisterController::class, 'signup']);
+
+$router->get('auth/login', [LoginController::class, 'index']);
+$router->post('auth/signin', [LoginController::class, 'signin']);
+
+
+$router->get('profile', [ProfileController::class, 'index']);

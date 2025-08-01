@@ -1,14 +1,15 @@
 <?php
 
-namespace Controllers\Admin;
+namespace App\Controllers\Admin;
 
-use Models\Role;
-use Core\Http\{Request, BaseController};
+use App\Models\Role;
+use App\Core\Http\{Request, BaseController, Response};
 
 class RoleController extends BaseController
 {
    protected string $layout = "admin";
    protected $model;
+   private $response;
 
    public function __construct(private Request $request)
     {
@@ -20,13 +21,19 @@ class RoleController extends BaseController
     public function index(){
         $roles = $this->model->selectAll();
         $title = "All roles";
-        return $this->view()->render(view: 'admin/roles/index', context: compact('title',  'roles'));
+        $content = $this->view()->render('admin/roles/index', compact("title", 'roles'));
+
+        $this->response = new Response($content);
+        $this->response->send();
     }
 
     public function create()
     {
         $title = "New role";
-        return $this->view()->render(view: 'admin/roles/create', context: compact( 'title'));
+        $content = $this->view()->render(view: 'admin/roles/create', context: compact( 'title'));
+
+        $this->response = new Response($content);
+        $this->response->send();
     }
 
     public function store()
