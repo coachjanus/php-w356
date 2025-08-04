@@ -37,7 +37,12 @@
                     <span class="app-main-header--logo-emphasis">Super pretty</span> store
                 </div>
                 <nav class="app-main-header--links">
-                    <a href="#!" id="user" onclick="window.login.showModal();"><i class="fa-regular fa-user"></i></a>
+                    
+                    <?php if (App\Core\Session::instance()->get('userId')):?> 
+                        <a href="/auth/logout" id="user"><i class="fa fa-sign-out" aria-hidden="true"></i></a>
+                    <?php else:?>
+                    <a href="/auth/login"><i class="fa-regular fa-user"></i></a>
+                    <?php endif?>
                     <a href="cart.html"><i class="fa-solid fa-cart-plus"></i>(<span id="total-in-cart"></span>)</a>
                     <a href="/cart"><i class="fa-regular fa-heart"></i></a>
                 </nav>

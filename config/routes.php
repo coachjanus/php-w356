@@ -63,6 +63,6 @@ $router->post('auth/signup', [RegisterController::class, 'signup']);
 
 $router->get('auth/login', [LoginController::class, 'index']);
 $router->post('auth/signin', [LoginController::class, 'signin']);
-
+$router->get('auth/logout', [LoginController::class, 'logout']);
 
 $router->get('profile', [ProfileController::class, 'index']);

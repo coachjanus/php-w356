@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Core\Http\{BaseController, Request, Response};
 // use Core\{Rule, Validator, Session};
+use App\Core\{Session};
 use App\Models\{User};
 // use Core\Traits\Helpers;
 
@@ -18,8 +19,7 @@ class LoginController extends BaseController {
         parent::__construct();
         $this->request = $request;
         $this->model = new User();
-
-        // $this->isAuth = $this->isLogged();
+        $this->isAuth = $this->isLogged();
    }
    public function isLogged():bool   {
     if (Session::instance()->get('userId')) {
@@ -35,24 +35,25 @@ protected function getUser(string $email)    {
 }
 public function index()   {
     $title = "Sign in";
-    // if ($this->isAuth) {
-    //     $this->redirect('/profile');   
+    if ($this->isAuth) {
+        $this->redirect('/profile');   
         
-    // } else {
-    //     return $this->view()->render(view: 'auth/login', context: compact('title'));
-    // }
-    $content = $this->view()->render('auth/login', compact("title"));
-
-    $this->response = new Response($content);
-    $this->response->send();
+    } else {
+        $content = $this->view()->render('auth/login', compact("title"));
+        $this->response = new Response($content);
+        $this->response->send();
+    }
 }
 
 function signin()   {
     $user = $this->getUser($this->request->get('email'));
+
+    // var_export($user);
+    // exit();
     if ($user) {
         if (password_verify($this->request->get('password'), $user->password)) {
             $this->isAuth = true;
-            // Session::instance()->set('userId', $user->id);
+            Session::instance()->set('userId', $user->id);
         }
     } else {
         // $this->request->flash()->message('danger', 'Email address or password are incorrect.');
@@ -63,7 +64,7 @@ function signin()   {
 
 public function logout():bool   {
     $this->isAuth = false;
-    // Session::instance()->unset('userId');
+    Session::instance()->unset('userId');
     $this->redirect('/');   
 }
 }
