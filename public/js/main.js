@@ -61,8 +61,8 @@ async function fetchData(url) {
 
 
 function main() {
-    const URL = "https://my-json-server.typicode.com/coachjanus/db/";
-
+    // const URL = "https://my-json-server.typicode.com/coachjanus/db/";
+    const URL = "http://php.my/api"
     initNav();
 
     let shoppingCart = new Cart();

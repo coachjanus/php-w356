@@ -8,6 +8,7 @@ use App\Controllers\Admin\{BrandController, BadgeController, CategoryController,
 use App\Controllers\RegisterController;
 use App\Controllers\LoginController;
 use App\Models\Role;
+use App\Controllers\Api\ApiController;
 
 // Define routes
 $router->get('', [HomeController::class, 'index']);
@@ -56,7 +57,9 @@ $router->get('admin/roles/create', [RoleController::class, 'create']);
 $router->post('admin/roles/store', [RoleController::class, 'store']);
 
 
-// $router->get('api/products', [ApiController::class, 'getProducts']);
+$router->get('api/products', [ApiController::class, 'getProducts']);
+$router->get('api/categories', [ApiController::class, 'getCategories']);
+
 
 $router->get('auth/register', [RegisterController::class, 'index']);
 $router->post('auth/signup', [RegisterController::class, 'signup']);
