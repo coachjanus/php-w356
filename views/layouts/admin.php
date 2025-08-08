@@ -153,7 +153,8 @@
                         <use href="#check2"></use>
                     </svg> </button> </li>
         </ul>
-    </div> <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+    </div> 
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
         <symbol id="calendar3" viewBox="0 0 16 16">
             <path
                 d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z">
@@ -287,11 +288,11 @@
                                     </svg>
                                     Products
                                 </a> </li>
-                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="#"> <svg
+                            <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="/admin/users"> <svg
                                         class="bi" aria-hidden="true">
                                         <use xlink:href="#people"></use>
                                     </svg>
-                                    Customers
+                                    Users
                                 </a> </li>
                             <li class="nav-item"> <a class="nav-link d-flex align-items-center gap-2" href="#"> <svg
                                         class="bi" aria-hidden="true">
@@ -372,7 +373,7 @@
                         </button>
                     </div>
                 </div> 
-                
+                <?php require_once "flash.php"?>
                 
                 <div class="table-responsive small">
                     {{ content }}

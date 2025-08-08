@@ -2,7 +2,7 @@
 
 use App\Controllers\{HomeController, AboutController, ContactController, ProfileController};
 
-use App\Controllers\Admin\{BrandController, BadgeController, CategoryController, SectionController, Dashboard, ProductController, RoleController};
+use App\Controllers\Admin\{BrandController, BadgeController, CategoryController, SectionController, Dashboard, ProductController, RoleController, UserController};
 
 
 use App\Controllers\RegisterController;
@@ -55,6 +55,17 @@ $router->post('admin/sections/store', [SectionController::class, 'store']);
 $router->get('admin/roles', [RoleController::class, 'index']);
 $router->get('admin/roles/create', [RoleController::class, 'create']);
 $router->post('admin/roles/store', [RoleController::class, 'store']);
+
+
+$router->get('admin/users', [UserController::class, 'index']);
+$router->get('admin/users/create', [UserController::class, 'create']);
+$router->post('admin/users/store', [UserController::class, 'store']);
+
+$router->get('admin/users/edit/{id}', [UserController::class, 'edit']);
+$router->post('admin/users/update', [UserController::class, 'update']);
+
+$router->post('admin/users/destroy/{id}', [UserController::class, 'destroy']);
+
 
 
 $router->get('api/products', [ApiController::class, 'getProducts']);

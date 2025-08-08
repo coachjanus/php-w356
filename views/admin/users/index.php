@@ -13,6 +13,7 @@
         <th scope="col">User name</th>
         <th scope="col">User email</th>
         <th scope="col">User status</th>
+        <th scope="col">User role</th>
         <th scope="col">Action</th>
       </tr>
     </thead>
@@ -23,6 +24,7 @@
         <td><?=$user->name?></td>
         <td><?=$user->email?></td>
         <td><?=$user->status?></td>
+        <td><?=$user->role?></td>
         <td>
           <a href="/admin/users/edit/<?=$user->id?>"><button class="btn btn-warning">Edit</button></a>
           <form action="/admin/users/destroy/<?=$user->id?>" method="POST" style="display: inline-block;">
