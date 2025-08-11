@@ -1,6 +1,6 @@
 <?php
 
-use App\Controllers\{HomeController, AboutController, ContactController, ProfileController};
+use App\Controllers\{HomeController, AboutController, ContactController, ProfileController, CartController};
 
 use App\Controllers\Admin\{BrandController, BadgeController, CategoryController, SectionController, Dashboard, ProductController, RoleController, UserController};
 
@@ -70,6 +70,11 @@ $router->post('admin/users/destroy/{id}', [UserController::class, 'destroy']);
 
 $router->get('api/products', [ApiController::class, 'getProducts']);
 $router->get('api/categories', [ApiController::class, 'getCategories']);
+
+$router->get('cart', [CartController::class, 'index']);
+$router->post('api/checkout', [CartController::class, 'checkout']);
+$router->get('orders', [CartController::class, 'orders']);
+
 
 
 $router->get('auth/register', [RegisterController::class, 'index']);

@@ -8,7 +8,7 @@ import Catalog from "./modules/catalog.js";
 import Footer from "./components/footer.js";
 
 customElements.define('footer-component', Footer);
-
+import Store from "./modules/store.js";
 const appNav = document.querySelector('.app-nav');
 const appNavHide = document.querySelector('.app-nav--hide');
 const appNavShow = document.querySelector('.app-nav--show');
@@ -71,11 +71,20 @@ function main() {
     const shopPage = document.getElementById("shop-page");
     const cartPage = document.getElementById("cart-page");
 
+    async function isAuth(url) {
+        return await fetch(`${url}/api/auth`, {
+                method: 'GET',
+                headers: {'Content-Type': 'application/json'}
+            })
+            .then(response => response.json());
+    }
     
 
     fetchData(`${URL}/products`)
     .then(products => {
-        if(homePage) {
+        
+        // console.log(homePage)
+        if(homePage !== null) {
             const home = new Home();
             const productContainer = document.querySelector('.product-container');
             productContainer.innerHTML = home.populateProductList(products);
@@ -144,11 +153,54 @@ function main() {
 
         }
 
+        
+
+
         if(cartPage) {
             const shoppingCartItems = document.querySelector(".shopping-cart-items");
 
+            console.log(shoppingCartItems)
             shoppingCartItems.innerHTML = shoppingCart.populateShoppingCart(products);
+
             shoppingCart.renderCart(shoppingCartItems);
+
+            document.getElementById('checkout').addEventListener("click", () => {
+                let inCart = [];
+                Store.get("basket").forEach(item =>{
+                    inCart.push({
+                        id:parseInt(item.id),
+                        amount: parseInt(item.amount)
+                    });
+                    // console.log(inCart);
+                });
+
+                // console.log(inCart);
+
+                // console.log(JSON.stringify({
+                //     cart: inCart
+                // }));
+
+                fetch(`${URL}/checkout`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        cart: inCart
+                    })
+                })
+                .then(
+                    response => {
+                        console.log(response);
+                        // Store.clear();
+                        localStorage.clear()
+                        document.location.replace("/profile");
+                    }
+                )
+                .catch(error => console.log(error));
+
+
+            }) //checkout
 
         }
 

@@ -22,4 +22,8 @@ export default class Store {
     static isset(key) {
         return Store.get(key) !== null;
     }
+
+    static clear() {
+        return localStorage.clear();
+    }
 }

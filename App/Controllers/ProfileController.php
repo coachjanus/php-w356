@@ -11,46 +11,46 @@ class ProfileController extends BaseController //implements AuthInterface
 
     protected string $layout = 'app';    
 
+
     protected $model;
-    private $response;
-    private $userId;
-    private $user;
+    private Response $response;
+    private User $user;
 
     public function __construct(private Request $request){
         parent::__construct();
         $this->request = $request;
         $this->model = new User();
+        $this->isGranted();
 
-        $this->userId = Session::instance()->get('userId');
-
-        $this->user = $this->model->get($this->userId);
-
-        // $this->isGranted();
     }
 
 
-    public function isGranted(string $name = 'customer'):bool
+    public function isGranted()
     {
-        if (!$this->user) {
-            $this->redirect('/login');
+        $userId = Session::instance()->get('userId');
+        if (!$userId) {
+            return $this->redirect('/login');
         }
         return true;
     }
 
     public function index()
     {
-        $title = 'Your Profile';
+        $title = 'Wellcome back';
 
-        $content = $this->view()->render(
-            'profile/index', 
-            [
-                "title"=>$title,
-                "user"=>$this->user
-                ]
-            );
+        $userId = Session::instance()->get('userId');
+
+        if($userId) {
+            $user = $this->model->get($userId);
+            // var_export($user);
+        } 
+
+        
+        $content = $this->view()->render(view: 'profile/index', context: compact('title', 'user'));
+
+
         $this->response = new Response($content);
         $this->response->send();
-        
     }
 
 

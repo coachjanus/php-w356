@@ -84,6 +84,7 @@ export default class Cart {
             item => {
                 let product = this.findItem(products, item.id);
                 product = {...product, amount: item.amount};
+                console.log(product);
                 result += this.cartItemTemplate(product);
             }
         )

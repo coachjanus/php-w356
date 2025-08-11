@@ -10,7 +10,7 @@
 
 <body>
 
-    <div class="app" id="home-page">
+    <div class="app" id="main-page">
         <aside class="app-nav">
             <header class="app-nav-header">
                 <span class="app-nav-header--title">Navigation</span>
@@ -43,7 +43,7 @@
                     <?php else:?>
                     <a href="/auth/login"><i class="fa-regular fa-user"></i></a>
                     <?php endif?>
-                    <a href="cart.html"><i class="fa-solid fa-cart-plus"></i>(<span id="total-in-cart"></span>)</a>
+                    <a href="/cart"><i class="fa-solid fa-cart-plus"></i>(<span id="total-in-cart"></span>)</a>
                     <a href="/cart"><i class="fa-regular fa-heart"></i></a>
                 </nav>
             </header>
